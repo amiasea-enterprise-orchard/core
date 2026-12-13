@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>true</IsPackable>
+
+    <PackageId>Amiasea.Tannin.Core.Test</PackageId>
+    <Authors>Amiasea</Authors>
+    <Description>Core tests for Amiasea Tannin.</Description>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/core</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Microsoft.Playwright.Xunit" Version="1.65.2" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Amiasea.Tannin.Core.Data\Amiasea.Tannin.Core.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <ProjectReference Include="..\..\..\common\src\Amiasea.Tannin.Common.Test\Amiasea.Tannin.Common.Test.csproj" />
+    <ProjectReference Include="..\..\..\..\..\amiasea-enterprise-solution-primitives\aspire-solution-architect\src\Amiasea.Aspire.Solution.Architect.AppHost\Amiasea.Aspire.Solution.Architect.AppHost.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.8" />
+    <PackageReference Include="Amiasea.Tannin.Common.Test" Version="1.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

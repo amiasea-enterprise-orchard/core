@@ -1,0 +1,14 @@
+@using Microsoft.AspNetCore.Components.Routing
+
+@inherits LayoutComponentBase
+
+<div class="core-capability-shell">
+    <nav class="sub-nav">
+        <NavLink href="/core">Overview</NavLink>
+        <NavLink href="/cart">Cart</NavLink>
+        <NavLink href="/core/settings">Settings</NavLink>
+    </nav>
+    <div class="capability-content">
+        @Body
+    </div>
+</div>

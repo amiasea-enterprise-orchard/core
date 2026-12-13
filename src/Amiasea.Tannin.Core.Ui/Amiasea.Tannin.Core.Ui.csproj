@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <PackageId>Amiasea.Tannin.Core.Ui</PackageId>
+    <Title>Amiasea Tannin Core UI</Title>
+    <Description>Amiasea Tannin Core UI</Description>
+    <Authors>Amiasea</Authors>
+    <Company>Amiasea</Company>
+    <Product>Amiasea Tannin</Product>
+    <Copyright>Copyright © Amiasea</Copyright>
+    <PackageTags>amiasea;tannin;ui</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/core</RepositoryUrl>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>
+      $(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb
+    </AllowedOutputExtensionsInPackageBuildOutputFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <PackageReference Include="StrawberryShake.Blazor" Version="16.8.2" />
+    <PackageReference Include="Amiasea.Blazor.Contract.Ui" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Amiasea.Tannin.Core.Client\Amiasea.Tannin.Core.Client.csproj" />
+  </ItemGroup>
+
+</Project>

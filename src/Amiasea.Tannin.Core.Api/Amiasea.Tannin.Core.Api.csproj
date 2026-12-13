@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Amiasea.Tannin.Core.Api</PackageId>
+    <Title>Amiasea Tannin API Core</Title>
+    <Description>Amiasea Tannin API Core</Description>
+    <Authors>Amiasea</Authors>
+    <Company>Amiasea</Company>
+    <Product>Amiasea Tannin</Product>
+    <Copyright>Copyright © Amiasea</Copyright>
+    <PackageTags>amiasea;tannin</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/core</RepositoryUrl>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>
+      $(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb
+    </AllowedOutputExtensionsInPackageBuildOutputFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HotChocolate.AspNetCore" Version="16.8.2" />
+    <PackageReference Include="HotChocolate.AspNetCore.CommandLine" Version="16.8.2" />
+    <PackageReference Include="WolverineFx" Version="6.64.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Amiasea.Tannin.Core.Operation\Amiasea.Tannin.Core.Operation.csproj" />
+  </ItemGroup>
+
+</Project>

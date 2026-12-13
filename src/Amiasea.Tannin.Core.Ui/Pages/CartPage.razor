@@ -1,0 +1,12 @@
+@page "/core/cart"
+@layout CoreLayout
+@using Microsoft.AspNetCore.WebUtilities
+
+<h2>Cart Page</h2>
+
+<CartItems CartId="CartId" />
+
+@code {
+    [SupplyParameterFromQuery]
+    public Guid CartId { get; set; }
+}

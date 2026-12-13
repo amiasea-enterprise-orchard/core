@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Amiasea.Tannin.Operation.Core</PackageId>
+    <Title>Amiasea Tannin Operation Core</Title>
+    <Description>Amiasea Tannin Operation Core</Description>
+    <Authors>Amiasea</Authors>
+    <Company>Amiasea</Company>
+    <Product>Amiasea Tannin</Product>
+    <Copyright>Copyright © Amiasea</Copyright>
+    <PackageTags>amiasea;tannin</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/capability-core</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Amiasea.Tannin.Core.Contract\Amiasea.Tannin.Core.Contract.csproj" />
+    <ProjectReference Include="..\Amiasea.Tannin.Core.Data\Amiasea.Tannin.Core.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GreenDonut.Data.EntityFramework" Version="16.8.2" />
+    <PackageReference Include="GreenDonut.Data.Primitives" Version="16.8.2" />
+    <PackageReference Include="HotChocolate.Types" Version="16.8.2" />
+    <PackageReference Include="HotChocolate.Types.Analyzers" Version="16.8.2" />
+    <PackageReference Include="HotChocolate.Types.CursorPagination" Version="16.8.2" />
+    <PackageReference Include="HotChocolate.Types.CursorPagination.Extensions" Version="16.8.2" />
+    <PackageReference Include="Riok.Mapperly" Version="4.3.1" />
+    <PackageReference Include="WolverineFx" Version="6.64.2" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+query ProductById($id: UUID!) {
+  productById(id: $id) {
+    id
+    name
+    price
+  }
+}
