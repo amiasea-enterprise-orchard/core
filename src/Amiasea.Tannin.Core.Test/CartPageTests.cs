@@ -7,7 +7,6 @@ namespace Amiasea.Tannin.Core.Test;
 
 [Collection(ApplicationTestCollection.Name)]
 public sealed class CartPageTests
-    : IClassFixture<CoreApplicationTestFixture>
 {
     private readonly CoreApplicationTestFixture _fixture;
 

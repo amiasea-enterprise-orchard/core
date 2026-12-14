@@ -1,0 +1,224 @@
+name: Build Capability
+
+on:
+  workflow_call:
+    inputs:
+      package-version:
+        description: NuGet package version to build
+        required: true
+        type: string
+      restore-role-arn:
+        description: AWS IAM role ARN for CodeArtifact restore
+        required: false
+        type: string
+        default: ""
+      codeartifact-nuget-url:
+        description: CodeArtifact NuGet endpoint
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  id-token: write
+  packages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6.0.0
+        with:
+          dotnet-version: 11.0.x
+          dotnet-quality: preview
+
+      # --- GitHub Packages Authentication (via Azure Key Vault) ---
+      - name: Sign in to Azure via OIDC
+        if: vars.USE_GITHUB_PACKAGES == 'true'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_ENTERPRISE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_INSTITUTIVE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_INSTITUTIVE_SUBSCRIPTION_ID }}
+
+      - name: Retrieve GitHub PAT and configure GitHub Packages source
+        if: vars.USE_GITHUB_PACKAGES == 'true'
+        env:
+          KEY_VAULT_NAME: ${{ vars.INSTITUTIVE_KEY_VAULT_NAME }}
+          KEY_VAULT_URI: ${{ vars.INSTITUTIVE_KEY_VAULT_URI }}
+          PAT_VERSIONLESS_ID: ${{ vars.AMIASEA_GITHUB_PAT_VERSIONLESS_ID }}
+          GH_PACKAGES_URL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$PAT_VERSIONLESS_ID" == https://* ]]; then
+            GH_PAT=$(az keyvault secret show --id "$PAT_VERSIONLESS_ID" --query value -o tsv)
+          else
+            GH_PAT=$(az keyvault secret show --vault-name "$KEY_VAULT_NAME" --name "$PAT_VERSIONLESS_ID" --query value -o tsv)
+          fi
+
+          if [[ -z "$GH_PAT" ]]; then
+            echo "::error::Failed to retrieve GitHub PAT from Key Vault (${KEY_VAULT_URI})."
+            exit 1
+          fi
+
+          echo "::add-mask::$GH_PAT"
+          echo "GH_PACKAGES_PAT=$GH_PAT" >> "$GITHUB_ENV"
+
+          dotnet nuget remove source github >/dev/null 2>&1 || true
+          dotnet nuget add source "$GH_PACKAGES_URL" \
+            --name github \
+            --username "${{ github.actor }}" \
+            --password "$GH_PAT" \
+            --store-password-in-clear-text
+
+      # --- AWS CodeArtifact Authentication ---
+      - name: Validate CodeArtifact endpoint
+        if: vars.USE_GITHUB_PACKAGES != 'true'
+        id: repository
+        env:
+          NUGET_URL: ${{ inputs.codeartifact-nuget-url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$NUGET_URL" =~ ^https://[^/]+/nuget/([a-z0-9][a-z0-9-]*)/v3/index\.json$ ]]; then
+            echo "::error::Invalid CodeArtifact NuGet endpoint."
+            exit 1
+          fi
+
+          echo "name=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+
+      - name: Configure AWS credentials through OIDC
+        if: vars.USE_GITHUB_PACKAGES != 'true'
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ inputs.restore-role-arn }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+
+      - name: Configure CodeArtifact NuGet source
+        if: vars.USE_GITHUB_PACKAGES != 'true'
+        env:
+          REPOSITORY: ${{ steps.repository.outputs.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          aws codeartifact login \
+            --tool dotnet \
+            --domain "${{ vars.AWS_CODEARTIFACT_DOMAIN }}" \
+            --domain-owner "${{ vars.AWS_ACCOUNT_ID }}" \
+            --repository "$REPOSITORY" \
+            --region "${{ vars.AWS_REGION }}"
+
+      # --- Resolve Projects from capability.slnx ---
+      - name: Resolve test and publishable projects from capability.slnx
+        id: projects
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! -f "capability.slnx" ]]; then
+            echo "::error::Could not find capability.slnx at repository root."
+            exit 1
+          fi
+
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import xml.etree.ElementTree as ET
+
+          tree = ET.parse("capability.slnx")
+          root = tree.getroot()
+
+          test_projects = []
+          pack_projects = []
+          publish_roles = {"api", "ui", "test", "migration"}
+
+          for folder in root.findall(".//Folder"):
+              raw_name = (folder.attrib.get("Name") or "").strip("/")
+              if not raw_name:
+                  continue
+
+              role = raw_name.split("/")[-1].lower()
+
+              for proj in folder.findall("Project"):
+                  path = proj.attrib.get("Path")
+                  if not path:
+                      continue
+
+                  normalized = path.replace("\\", "/")
+                  if role == "test":
+                      test_projects.append(normalized)
+                  if role in publish_roles:
+                      pack_projects.append(normalized)
+
+          print(f"test_projects={' '.join(test_projects)}")
+          print(f"pack_projects={' '.join(pack_projects)}")
+          PY
+
+      # --- Restore, Test (Debug), Build (Release), Pack ---
+      - name: Restore solution
+        run: dotnet restore capability.slnx
+
+      - name: Run tests (Debug)
+        env:
+          TEST_PROJECTS: ${{ steps.projects.outputs.test_projects }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          read -ra projects <<< "$TEST_PROJECTS"
+          if (( ${#projects[@]} == 0 )); then
+            echo "::error::No test projects found under /test/ in capability.slnx."
+            exit 1
+          fi
+
+          for proj in "${projects[@]}"; do
+            echo "Running tests for $proj..."
+            dotnet test "$proj" --configuration Debug
+          done
+
+      - name: Build solution (Release)
+        run: |
+          dotnet build capability.slnx \
+            --configuration Release \
+            --no-restore
+
+      - name: Pack publishable projects (api, ui, test, migration)
+        env:
+          PACK_PROJECTS: ${{ steps.projects.outputs.pack_projects }}
+          PACKAGE_VERSION: ${{ inputs.package-version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          read -ra projects <<< "$PACK_PROJECTS"
+          if (( ${#projects[@]} == 0 )); then
+            echo "::error::No publishable projects (api, ui, test, migration) found in capability.slnx."
+            exit 1
+          fi
+
+          for proj in "${projects[@]}"; do
+            echo "Packing $proj ($PACKAGE_VERSION)..."
+            dotnet pack "$proj" \
+              --configuration Release \
+              --no-build \
+              --output artifacts \
+              -p:PackageVersion="$PACKAGE_VERSION"
+          done
+
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nuget-packages
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+          retention-days: 14

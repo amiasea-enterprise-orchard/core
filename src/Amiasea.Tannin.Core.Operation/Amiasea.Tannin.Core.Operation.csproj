@@ -15,7 +15,7 @@
     <PackageTags>amiasea;tannin</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/capability-core</RepositoryUrl>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/core</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>

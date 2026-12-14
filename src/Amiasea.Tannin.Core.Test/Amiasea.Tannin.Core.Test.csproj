@@ -11,6 +11,7 @@
     <Description>Core tests for Amiasea Tannin.</Description>
     <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/core</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <UserSecretsId>2003dd07-0b20-41da-ad7d-ac4d81d7363b</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Testing" Version="17.0.1" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Microsoft.Playwright.Xunit" Version="1.65.2" />
@@ -37,8 +39,8 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
-    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.8" />
-    <PackageReference Include="Amiasea.Tannin.Common.Test" Version="1.0.7" />
+    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.10" />
+    <PackageReference Include="Amiasea.Tannin.Common.Test" Version="1.0.11" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/core/">
+    <Project Path="src/Amiasea.Tannin.Core.Contract/Amiasea.Tannin.Core.Contract.csproj" />
+    <Project Path="src/Amiasea.Tannin.Core.Data/Amiasea.Tannin.Core.Data.csproj" />
+    <Project Path="src/Amiasea.Tannin.Core.Operation/Amiasea.Tannin.Core.Operation.csproj" />
+  </Folder>
+  <Folder Name="/core/api/">
+    <Project Path="src/Amiasea.Tannin.Core.Api/Amiasea.Tannin.Core.Api.csproj" />
+  </Folder>
+  <Folder Name="/core/migration/">
+    <Project Path="src/Amiasea.Tannin.Core.Data.Migration/Amiasea.Tannin.Core.Data.Migration.csproj" />
+  </Folder>
+  <!-- <Folder Name="/core/seed/">
+    <Project Path="src/Amiasea.Tannin.Core.Seed/Amiasea.Tannin.Core.Seed.csproj" />
+  </Folder> -->
+  <Folder Name="/core/client/">
+    <Project Path="src/Amiasea.Tannin.Core.Client/Amiasea.Tannin.Core.Client.csproj" />
+  </Folder>
+  <Folder Name="/core/ui/">
+    <Project Path="src/Amiasea.Tannin.Core.Ui/Amiasea.Tannin.Core.Ui.csproj" />
+  </Folder>
+  <Folder Name="/core/test/">
+    <Project Path="src/Amiasea.Tannin.Core.Test/Amiasea.Tannin.Core.Test.csproj" />
+  </Folder>
+</Solution>

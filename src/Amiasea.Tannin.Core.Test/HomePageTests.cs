@@ -4,8 +4,7 @@ using Microsoft.Playwright.Xunit;
 namespace Amiasea.Tannin.Core.Test;
 
 [Collection(ApplicationTestCollection.Name)]
-public sealed class HomePageTests : PageTest,
-    IClassFixture<CoreApplicationTestFixture>
+public sealed class HomePageTests : PageTest
 {
     private readonly CoreApplicationTestFixture _fixture;
 
