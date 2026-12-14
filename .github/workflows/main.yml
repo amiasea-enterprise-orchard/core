@@ -1,4 +1,4 @@
-name: Capability CI/CD
+name: Core Capability CI/CD
 
 on:
   pull_request:
