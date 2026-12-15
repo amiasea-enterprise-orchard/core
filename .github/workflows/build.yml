@@ -188,6 +188,13 @@ jobs:
           set -euo pipefail
           curl -sSL https://aspire.dev/install.sh | bash
           "$HOME/.aspire/bin/aspire" setup --install-path "$HOME/.aspire"
+          
+      - name: Log in to GitHub Container Registry
+        if: vars.USE_GITHUB_PACKAGES == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$GH_PACKAGES_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Run tests (Debug)
         env:
