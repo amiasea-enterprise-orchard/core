@@ -59,6 +59,7 @@ jobs:
           KEY_VAULT_URI: ${{ vars.INSTITUTIVE_KEY_VAULT_URI }}
           PAT_VERSIONLESS_ID: ${{ vars.AMIASEA_GITHUB_PAT_VERSIONLESS_ID }}
           GH_PACKAGES_URL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+          AMIASEA_PACKAGES_URL: https://nuget.pkg.github.com/amiasea/index.json
         shell: bash
         run: |
           set -euo pipefail
@@ -83,6 +84,15 @@ jobs:
             --username "${{ github.actor }}" \
             --password "$GH_PAT" \
             --store-password-in-clear-text
+
+          dotnet nuget remove source github-amiasea >/dev/null 2>&1 || true
+          if [[ "${{ github.repository_owner }}" != "amiasea" ]]; then
+            dotnet nuget add source "$AMIASEA_PACKAGES_URL" \
+              --name github-amiasea \
+              --username "${{ github.actor }}" \
+              --password "$GH_PAT" \
+              --store-password-in-clear-text
+          fi
 
       # --- AWS CodeArtifact Authentication ---
       - name: Validate CodeArtifact endpoint
