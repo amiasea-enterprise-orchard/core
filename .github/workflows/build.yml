@@ -182,6 +182,13 @@ jobs:
       - name: Restore solution
         run: dotnet restore capability.slnx
 
+      - name: Install Aspire CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSL https://aspire.dev/install.sh | bash
+          echo "$HOME/.aspire/bin" >> "$GITHUB_PATH"
+
       - name: Run tests (Debug)
         env:
           TEST_PROJECTS: ${{ steps.projects.outputs.test_projects }}
