@@ -34,7 +34,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.11" />
+    <PackageReference Include="Amiasea.Aspire.Capability.Architect.AppHost" Version="1.0.12" />
     <PackageReference Include="Amiasea.Tannin.Common.Test" Version="1.0.11" />
   </ItemGroup>
 
