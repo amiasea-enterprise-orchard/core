@@ -1,9 +1,4 @@
 <Solution>
-  <Folder Name="/core/">
-    <Project Path="src/Amiasea.Tannin.Core.Contract/Amiasea.Tannin.Core.Contract.csproj" />
-    <Project Path="src/Amiasea.Tannin.Core.Data/Amiasea.Tannin.Core.Data.csproj" />
-    <Project Path="src/Amiasea.Tannin.Core.Operation/Amiasea.Tannin.Core.Operation.csproj" />
-  </Folder>
   <Folder Name="/core/api/">
     <Project Path="src/Amiasea.Tannin.Core.Api/Amiasea.Tannin.Core.Api.csproj" />
   </Folder>
