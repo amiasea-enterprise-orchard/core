@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: capability-${{ github.ref }}
+  group: capability-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -62,7 +62,7 @@ jobs:
       contents: read
       id-token: write
       packages: read
-    uses: ./.github/workflows/build.yml
+    uses: amiasea-enterprise-orchard/.github/.github/workflows/capability-build.yml@main
     with:
       package-version: ${{ format('0.0.0-pr.{0}', github.run_number) }}
       restore-role-arn: ${{ vars.ENTERPRISE_RESTORER_PULL_REQUEST_ROLE_ARN }}
@@ -74,7 +74,7 @@ jobs:
       contents: read
       id-token: write
       packages: read
-    uses: ./.github/workflows/build.yml
+    uses: amiasea-enterprise-orchard/.github/.github/workflows/capability-build.yml@main
     with:
       package-version: ${{ format('0.0.0-development.{0}', github.run_number) }}
       restore-role-arn: ${{ vars.ENTERPRISE_RESTORER_BRANCH_ROLE_ARN }}
@@ -87,7 +87,7 @@ jobs:
       contents: read
       id-token: write
       packages: read
-    uses: ./.github/workflows/build.yml
+    uses: amiasea-enterprise-orchard/.github/.github/workflows/capability-build.yml@main
     with:
       package-version: ${{ needs.validate-tag.outputs.version }}
       restore-role-arn: ${{ vars.ENTERPRISE_RESTORER_TAG_ROLE_ARN }}
@@ -102,6 +102,6 @@ jobs:
       contents: read
       id-token: write
       packages: write
-    uses: ./.github/workflows/publish.yml
+    uses: amiasea-enterprise-orchard/.github/.github/workflows/capability-publish.yml@main
     with:
       codeartifact_nuget_url: ${{ vars.AWS_CODEARTIFACT_ENTERPRISE_NUGET_REPOSITORY_URL }}
