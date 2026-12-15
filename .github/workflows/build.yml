@@ -29,6 +29,7 @@ jobs:
     env:
       Amiasea__Capabilities__SourceKind: SolutionFile
       Amiasea__Capabilities__FilePath: ${{ github.workspace }}/capability.slnx
+      Parameters__nuget-config-path: /home/runner/.nuget/NuGet/NuGet.Config
 
     steps:
       - name: Checkout repository

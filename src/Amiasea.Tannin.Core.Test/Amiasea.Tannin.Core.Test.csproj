@@ -33,13 +33,8 @@
     <ProjectReference Include="..\Amiasea.Tannin.Core.Data\Amiasea.Tannin.Core.Data.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
-    <ProjectReference Include="..\..\..\common\src\Amiasea.Tannin.Common.Test\Amiasea.Tannin.Common.Test.csproj" />
-    <ProjectReference Include="..\..\..\..\..\amiasea-enterprise-solution-primitives\aspire-solution-architect\src\Amiasea.Aspire.Solution.Architect.AppHost\Amiasea.Aspire.Solution.Architect.AppHost.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(Configuration)' == 'Release'">
-    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.10" />
+  <ItemGroup>
+    <PackageReference Include="Amiasea.Aspire.Solution.Architect.AppHost" Version="1.0.11" />
     <PackageReference Include="Amiasea.Tannin.Common.Test" Version="1.0.11" />
   </ItemGroup>
 

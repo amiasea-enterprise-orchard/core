@@ -29,12 +29,8 @@
     <ProjectReference Include="..\Amiasea.Tannin.Core.Contract\Amiasea.Tannin.Core.Contract.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+  <ItemGroup>
     <PackageReference Include="Amiasea.Tannin.Common.Data" Version="1.0.11" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
-    <ProjectReference Include="..\..\..\common\src\Amiasea.Tannin.Common.Data\Amiasea.Tannin.Common.Data.csproj" />
   </ItemGroup>
 
 </Project>
