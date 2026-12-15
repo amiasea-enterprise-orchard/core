@@ -224,6 +224,13 @@ jobs:
             dotnet test "$proj" --configuration Debug --no-build
           done
 
+      - name: Reclaim workspace ownership and re-restore after container tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
+          dotnet restore capability.slnx
+
       - name: Build solution (Release)
         run: |
           dotnet build capability.slnx \
