@@ -26,6 +26,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      Amiasea__Capabilities__SourceKind: SolutionFile
+      Amiasea__Capabilities__FilePath: ${{ github.workspace }}/capability.slnx
 
     steps:
       - name: Checkout repository
