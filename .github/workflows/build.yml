@@ -188,7 +188,7 @@ jobs:
           set -euo pipefail
           curl -sSL https://aspire.dev/install.sh | bash
           "$HOME/.aspire/bin/aspire" setup --install-path "$HOME/.aspire"
-          
+
       - name: Log in to GitHub Container Registry
         if: vars.USE_GITHUB_PACKAGES == 'true'
         shell: bash
@@ -196,7 +196,7 @@ jobs:
           set -euo pipefail
           echo "$GH_PACKAGES_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
-      - name: Run tests (Debug)
+      - name: Build and run tests (Debug)
         env:
           TEST_PROJECTS: ${{ steps.projects.outputs.test_projects }}
         shell: bash
@@ -210,8 +210,18 @@ jobs:
           fi
 
           for proj in "${projects[@]}"; do
+            echo "Building $proj (Debug)..."
+            dotnet build "$proj" --configuration Debug --no-restore
+
+            proj_dir=$(dirname "$proj")
+            pw_script=$(find "$proj_dir/bin/Debug" -name "playwright.ps1" -print -quit || true)
+            if [[ -n "$pw_script" ]]; then
+              echo "Installing Playwright browsers via $pw_script..."
+              pwsh "$pw_script" install --with-deps chromium
+            fi
+
             echo "Running tests for $proj..."
-            dotnet test "$proj" --configuration Debug
+            dotnet test "$proj" --configuration Debug --no-build
           done
 
       - name: Build solution (Release)
