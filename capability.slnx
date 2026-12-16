@@ -14,6 +14,16 @@
   <Folder Name="/core/ui/">
     <Project Path="src/Amiasea.Tannin.Core.Ui/Amiasea.Tannin.Core.Ui.csproj" />
   </Folder>
+  <Folder Name="/core/data/">
+    <Project Path="src/Amiasea.Tannin.Core.Data/Amiasea.Tannin.Core.Data.csproj" />
+  </Folder>
+    </Folder>
+  <Folder Name="/core/operation/">
+    <Project Path="src/Amiasea.Tannin.Core.Operation/Amiasea.Tannin.Core.Operation.csproj" />
+  </Folder>
+  <Folder Name="/core/contract/">
+    <Project Path="src/Amiasea.Tannin.Core.Contract/Amiasea.Tannin.Core.Contract.csproj" />
+  </Folder>
   <Folder Name="/core/test/">
     <Project Path="src/Amiasea.Tannin.Core.Test/Amiasea.Tannin.Core.Test.csproj" />
   </Folder>
