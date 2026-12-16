@@ -17,7 +17,6 @@
   <Folder Name="/core/data/">
     <Project Path="src/Amiasea.Tannin.Core.Data/Amiasea.Tannin.Core.Data.csproj" />
   </Folder>
-    </Folder>
   <Folder Name="/core/operation/">
     <Project Path="src/Amiasea.Tannin.Core.Operation/Amiasea.Tannin.Core.Operation.csproj" />
   </Folder>
