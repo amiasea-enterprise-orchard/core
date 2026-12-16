@@ -28,7 +28,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
     <PackageReference Include="StrawberryShake.Blazor" Version="16.8.2" />
-    <PackageReference Include="Amiasea.Blazor.Contract.Ui" Version="1.0.1" />
+    <PackageReference Include="Amiasea.Blazor.Contract.Ui" Version="1.0.3" />
   </ItemGroup>
 
   <ItemGroup>
